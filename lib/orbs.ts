@@ -105,6 +105,8 @@ export interface OrbState {
   sufficient: boolean;
   paraphrase: string;
   matchOn: string;
+  /** True once the user has confirmed the paraphrase sounds like them. */
+  confirmed?: boolean;
 }
 
 export function emptyOrbStates(): Record<OrbId, OrbState> {

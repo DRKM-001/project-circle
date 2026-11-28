@@ -1,6 +1,6 @@
 // Concentric-circle Mirror visualisation — the five orbs as rings.
-// A ring fills (emerald) when its orb is sufficient; otherwise it is a
-// faint outline. No photos, no avatars — the circles ARE the profile.
+// A ring fills (ember) when its orb is sufficient; otherwise it is a
+// faint outline. No photos — the circles ARE the profile.
 import { ORBS, type OrbState, type OrbId } from "@/lib/orbs";
 
 export default function OrbRing({
@@ -26,14 +26,14 @@ export default function OrbRing({
             cx={cx}
             cy={cy}
             r={radii[i]}
-            fill={filled ? "#2d6a4f" : "none"}
+            fill={filled ? "#e3ab4f" : "none"}
             fillOpacity={filled ? 0.85 - i * 0.1 : 0}
-            stroke={active ? "#2d6a4f" : "#d6d3d1"}
+            stroke={active ? "#e3ab4f" : "#3a332a"}
             strokeWidth={active ? 2.5 : 1.5}
           />
         );
       })}
-      <text x={cx} y={cy + 4} textAnchor="middle" fontSize="11" fill="#57534e" fontWeight="600">
+      <text x={cx} y={cy + 4} textAnchor="middle" fontSize="11" fill="#a89c86" fontWeight="600">
         {ORBS.filter((o) => states[o.id].sufficient).length} / 5
       </text>
     </svg>
