@@ -12,7 +12,6 @@ import {
   EMPTY_ARRIVAL,
   arrivalReply,
   buildStoryLines,
-  storyDepth,
   type ArrivalAnswers,
 } from "@/lib/story";
 
@@ -62,6 +61,7 @@ export default function MirrorPage() {
   const [mode, setMode] = useState<"draft" | "claude">("draft");
   const [arrival, setArrival] = useState<ArrivalAnswers>(EMPTY_ARRIVAL);
   const [arrivalStep, setArrivalStep] = useState(0);
+  const [showGate, setShowGate] = useState(false);
 
   useEffect(() => {
     setStates(loadStates());
@@ -93,11 +93,11 @@ export default function MirrorPage() {
   }, [arrival, loaded]);
 
   const current = ORBS.find((o) => o.id === currentId) ?? ORBS[0];
+  const orbIndex = ORBS.findIndex((o) => o.id === currentId);
   const open = gateOpen(states);
   const count = sufficientCount(states);
   const arriving = arrivalStep < 3;
   const storyLines = useMemo(() => buildStoryLines(arrival, states), [arrival, states]);
-  const depth = storyDepth(states);
   const avatarTraits = useMemo(() => {
     const allText = [
       arrival.why,
@@ -108,7 +108,9 @@ export default function MirrorPage() {
     return deriveAvatarTraits(allText);
   }, [arrival, states]);
 
-  const orbChat = useMemo(() => chat, [chat]);
+  const arrivalAnswered = arriving && arrival[ARRIVAL_QUESTIONS[arrivalStep].key].trim() !== "";
+  const lastStory = storyLines[storyLines.length - 1];
+  const currentState = states[currentId];
 
   async function sendAnswer() {
     const text = draft.trim();
@@ -117,31 +119,18 @@ export default function MirrorPage() {
     setDraft("");
 
     // Phase 1 — arriving. Three routing questions before any orb work.
-    // The guide answers with understanding, then the story starts.
+    // The guide answers with understanding. The user taps Next to move on —
+    // one screen at a time, never a scroll.
     if (arriving) {
       const key = ARRIVAL_QUESTIONS[arrivalStep].key;
       const next = { ...arrival, [key]: text };
       setArrival(next);
       setChat((c) => [...c, { from: "you", text }, { from: "mirror", text: arrivalReply(key, text) }]);
-      const nextStep = arrivalStep + 1;
-      setArrivalStep(nextStep);
-      if (nextStep === 3) {
-        setChat((c) => [
-          ...c,
-          {
-            from: "mirror",
-            text: `Thank you — I understand you better already, and your story has started above. Now, let's build YOU, orb by orb. ${ORBS[0].prompt}`,
-          },
-        ]);
-        setCurrentId(ORBS[0].id);
-      } else {
-        setChat((c) => [...c, { from: "mirror", text: ARRIVAL_QUESTIONS[nextStep].question }]);
-      }
       setSending(false);
       return;
     }
 
-    // Phase 2 — orb by orb, as before.
+    // Phase 2 — orb by orb, one orb per screen.
     const answers = [...states[currentId].answers, text];
     setChat((c) => [...c, { from: "you", text }]);
 
@@ -158,8 +147,6 @@ export default function MirrorPage() {
     }
 
     if (!reply) {
-      // Offline fallback: import the draft engine dynamically so the page
-      // still works with no server round-trip.
       const { draftMirrorReply } = await import("@/lib/mirror");
       reply = draftMirrorReply(currentId, answers);
     }
@@ -181,8 +168,59 @@ export default function MirrorPage() {
 
   function startOrb(id: OrbId) {
     setCurrentId(id);
+    setShowGate(false);
     const orb = ORBS.find((o) => o.id === id) ?? ORBS[0];
     setChat((c) => [...c, { from: "mirror", text: `Orb ${orb.number} — ${orb.name}. ${orb.prompt}` }]);
+  }
+
+  function goNext() {
+    if (arriving) {
+      if (!arrivalAnswered) return;
+      const nextStep = arrivalStep + 1;
+      if (nextStep === 3) {
+        setArrivalStep(3);
+        setCurrentId(ORBS[0].id);
+        setChat((c) => [
+          ...c,
+          {
+            from: "mirror",
+            text: `Thank you — I understand you better already, and your story has started above. Now, let's build YOU, orb by orb. ${ORBS[0].prompt}`,
+          },
+        ]);
+      } else {
+        setArrivalStep(nextStep);
+        setChat((c) => [...c, { from: "mirror", text: ARRIVAL_QUESTIONS[nextStep].question }]);
+      }
+      return;
+    }
+    if (showGate) return;
+    if (!currentState.sufficient) return;
+    if (orbIndex < ORBS.length - 1) {
+      startOrb(ORBS[orbIndex + 1].id);
+    } else {
+      setShowGate(true);
+    }
+  }
+
+  function goBack() {
+    if (showGate) {
+      setShowGate(false);
+      return;
+    }
+    if (arriving) {
+      if (arrivalStep === 0) return;
+      const prev = arrivalStep - 1;
+      setArrivalStep(prev);
+      setChat((c) => [...c, { from: "mirror", text: ARRIVAL_QUESTIONS[prev].question }]);
+      return;
+    }
+    if (orbIndex > 0) {
+      startOrb(ORBS[orbIndex - 1].id);
+    } else {
+      // Back from the first orb returns to the last arrival question.
+      setArrivalStep(2);
+      setChat((c) => [...c, { from: "mirror", text: ARRIVAL_QUESTIONS[2].question }]);
+    }
   }
 
   function confirmOrb(id: OrbId) {
@@ -194,6 +232,7 @@ export default function MirrorPage() {
     setStates(fresh);
     setArrival(EMPTY_ARRIVAL);
     setArrivalStep(0);
+    setShowGate(false);
     setChat([
       { from: "mirror", text: MIRROR_INTRO },
       { from: "mirror", text: ARRIVAL_QUESTIONS[0].question },
@@ -205,185 +244,215 @@ export default function MirrorPage() {
 
   if (!loaded) return <p className="text-sm text-sand">Loading the Mirror…</p>;
 
+  const canGoBack = showGate || (arriving && arrivalStep > 0) || (!arriving && orbIndex > 0);
+  const nextLabel = arriving
+    ? arrivalStep === 2
+      ? "Finish arriving →"
+      : "Next →"
+    : showGate
+      ? ""
+      : orbIndex === ORBS.length - 1
+        ? "See the gate →"
+        : "Next orb →";
+  const nextDisabled = arriving ? !arrivalAnswered : showGate ? true : !currentState.sufficient;
+  const screenTitle = arriving
+    ? `Arriving — ${arrivalStep + 1} of 3`
+    : showGate
+      ? "The gate"
+      : `Orb ${current.number} of 5 — ${current.name}`;
+
   return (
-    <div className="space-y-5">
-      <section className="flex items-center gap-4">
-        <OrbRing states={states} activeId={currentId} />
-        <div>
-          <h1 className="font-serif text-2xl font-bold leading-tight text-cream">The Mirror</h1>
-          <p className="mt-1 text-sm leading-relaxed text-sand">
-            I&apos;m here to build your profile with you, and to find the core
-            of who you really are.
-          </p>
-          <p className="mt-2 text-xs text-sand">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden">
+      {/* Header — compact, always visible. */}
+      <section className="flex shrink-0 items-center gap-3">
+        <OrbRing states={states} activeId={arriving ? undefined : currentId} size={52} />
+        <div className="min-w-0 flex-1">
+          <h1 className="font-serif text-xl font-bold leading-tight text-cream">The Mirror</h1>
+          <p className="truncate text-xs text-sand">
             {arriving
-              ? `Arriving — question ${arrivalStep + 1} of 3`
-              : `${count} of 5 orbs sufficient · ${mode === "claude" ? "Claude live" : "Draft mode — no AI key needed"}`}
+              ? "Arriving — I want to know how to treat you."
+              : `${count} of 5 orbs sufficient · ${mode === "claude" ? "Claude live" : "Draft mode"}`}
           </p>
+        </div>
+        {open && !showGate && (
+          <button
+            onClick={() => setShowGate(true)}
+            className="shrink-0 rounded-full bg-ember px-3 py-1.5 text-xs font-semibold text-night"
+          >
+            Gate open →
+          </button>
+        )}
+      </section>
+
+      {/* Avatar + story strip — compact, always visible. */}
+      <section className="mt-2 flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-card p-2.5">
+        <div className="shrink-0">
+          <AvatarFigure traits={avatarTraits} size={64} showCaption={false} />
+        </div>
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-ember">Your story so far</p>
+          {lastStory ? (
+            <p className="mt-0.5 line-clamp-2 text-[13px] leading-snug text-cream/90">
+              {lastStory.text}
+              {lastStory.confirmed && <span className="text-xs font-semibold text-sage"> — yes, that&apos;s me ✓</span>}
+            </p>
+          ) : (
+            <p className="mt-0.5 text-[13px] leading-snug text-sand">
+              Your story starts with your first answer — basics first, deeper as I learn you.
+            </p>
+          )}
+          {avatarTraits.length > 0 && (
+            <p className="mt-0.5 truncate text-[11px] text-sand">
+              Avatar: {avatarTraits.length} detail{avatarTraits.length > 1 ? "s" : ""} earned
+            </p>
+          )}
         </div>
       </section>
 
-      {/* Your story so far — written from the first answer onward. */}
-      <section className="rounded-2xl border border-line bg-card p-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-ember">Your story so far</h2>
-        {storyLines.length === 0 ? (
-          <p className="mt-2 text-sm leading-relaxed text-sand">
-            Your story starts with your first answer. I&apos;ll write it as we
-            go — basics first, deeper as I learn you — and you tell me when it
-            sounds like you.
-          </p>
-        ) : (
-          <ul className="mt-2 space-y-2">
-            {storyLines.map((line) => (
-              <li key={line.id} className="flex gap-2 text-sm leading-relaxed text-cream/90">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
-                <span>
-                  {line.text}
-                  {line.confirmed && <span className="ml-1 text-xs font-semibold text-sage"> — yes, that&apos;s me ✓</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-        {depth >= 3 && (
-          <p className="mt-3 border-t border-line pt-2 text-xs leading-relaxed text-sand">
-            {depth} orbs in — the picture is getting clearer. The more you
-            share, the deeper I can see you, and the more you&apos;ll trust the
-            people I introduce you to.
-          </p>
-        )}
-      </section>
-
-      {/* Avatar — built from the story, not a photo. */}
-      <section className="rounded-2xl border border-line bg-card p-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-ember">Your avatar</h2>
-        <AvatarFigure traits={avatarTraits} />
-      </section>
-
-      {open ? (
-        <section className="rounded-2xl border border-ember/40 bg-room p-4">
-          <h2 className="font-semibold text-ember">The gate is open.</h2>
-          <p className="mt-1 text-sm leading-relaxed text-cream/85">
-            All five orbs are sufficient — I know you well enough to introduce
-            you properly. That&apos;s the gate doing its job: it wasn&apos;t
-            blocking you, it was protecting the intro.
-          </p>
-          <Link
-            href="/intros"
-            className="mt-3 block rounded-full bg-ember px-5 py-2.5 text-center text-sm font-semibold text-night hover:bg-emberdeep"
-          >
-            Meet your first 2–3 intros →
-          </Link>
+      {/* The screen itself — one page, no scroll. */}
+      {showGate ? (
+        <section className="mt-3 flex min-h-0 flex-1 flex-col justify-center rounded-2xl border border-ember/40 bg-room p-4">
+          {open ? (
+            <>
+              <h2 className="font-serif text-xl font-bold text-ember">The gate is open.</h2>
+              <p className="mt-2 text-sm leading-relaxed text-cream/85">
+                All five orbs are sufficient — I know you well enough to
+                introduce you properly. The gate wasn&apos;t blocking you; it
+                was protecting the intro.
+              </p>
+              <Link
+                href="/intros"
+                className="mt-4 block rounded-full bg-ember px-5 py-3 text-center text-sm font-semibold text-night hover:bg-emberdeep"
+              >
+                Meet your first 2–3 intros →
+              </Link>
+            </>
+          ) : (
+            <>
+              <h2 className="font-serif text-xl font-bold text-cream">The gate is still closed — and that&apos;s a friend.</h2>
+              <p className="mt-2 text-sm leading-relaxed text-sand">
+                It opens only when all five orbs are sufficient. No partial
+                opens, no preview matches — a half-known profile makes bad
+                intros. {count} of 5 orbs sufficient so far.
+              </p>
+              <button
+                onClick={() => {
+                  const next = ORBS.find((o) => !states[o.id].sufficient) ?? ORBS[0];
+                  startOrb(next.id);
+                }}
+                className="mt-4 block w-full rounded-full bg-ember px-5 py-3 text-sm font-semibold text-night hover:bg-emberdeep"
+              >
+                Back to the next orb →
+              </button>
+            </>
+          )}
         </section>
       ) : (
-        <section className="rounded-2xl border border-line bg-card p-4">
-          <h2 className="text-sm font-semibold text-cream">The gate is still closed — and that&apos;s a friend.</h2>
-          <p className="mt-1 text-sm leading-relaxed text-sand">
-            It opens only when all five orbs are sufficient. No partial opens,
-            no preview matches — a half-known profile makes bad intros.
+        <section className="mt-3 flex min-h-0 flex-1 flex-col">
+          <h2 className="shrink-0 text-sm font-semibold text-cream">{screenTitle}</h2>
+          <p className="mt-0.5 shrink-0 truncate text-xs text-sand">
+            {arriving ? ARRIVAL_QUESTIONS[arrivalStep].question : current.prompt}
           </p>
-        </section>
-      )}
 
-      {!arriving && (
-        <section className="space-y-2">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-sand">Orbs</h2>
-          {ORBS.map((orb) => {
-            const st = states[orb.id];
-            const active = orb.id === currentId;
-            return (
-              <button
-                key={orb.id}
-                onClick={() => startOrb(orb.id)}
-                className={`w-full rounded-xl border p-3 text-left ${
-                  active ? "border-ember bg-room" : "border-line bg-card"
+          {/* Conversation — last few messages only, no scroll. */}
+          <div className="mt-2 flex min-h-0 flex-1 flex-col justify-end space-y-2 overflow-hidden">
+            {chat.slice(-3).map((m, i) => (
+              <div
+                key={`${chat.length}-${i}`}
+                className={`max-w-[92%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm leading-relaxed ${
+                  m.from === "mirror" ? "bg-card text-cream/90 ring-1 ring-line" : "ml-auto bg-ember text-night"
                 }`}
               >
-                <span className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-cream">
-                    {orb.number}. {orb.name}
-                  </span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                      st.sufficient ? "bg-ember text-night" : "bg-room text-sand ring-1 ring-line"
+                {m.text}
+              </div>
+            ))}
+            {sending && <p className="text-sm italic text-sand">The Mirror is listening…</p>}
+          </div>
+
+          {!arriving && (
+            <div className="mt-2 flex shrink-0 items-center justify-center gap-2">
+              {ORBS.map((orb) => {
+                const st = states[orb.id];
+                return (
+                  <button
+                    key={orb.id}
+                    onClick={() => startOrb(orb.id)}
+                    aria-label={`Orb ${orb.number}: ${orb.name}`}
+                    className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold ${
+                      orb.id === currentId
+                        ? "bg-ember text-night"
+                        : st.sufficient
+                          ? "bg-room text-ember ring-1 ring-ember/50"
+                          : "bg-card text-sand ring-1 ring-line"
                     }`}
                   >
-                    {st.sufficient ? "Sufficient ✓" : "Not yet"}
-                  </span>
-                </span>
-                <span className="mt-1 block text-sm text-sand">{orb.short}</span>
-                {st.sufficient && st.paraphrase && (
-                  <span className="mt-2 block rounded-lg bg-room p-2 text-sm leading-relaxed text-cream/90 ring-1 ring-line">
-                    Mirror heard: {st.paraphrase}
-                    <span className="mt-1 block text-xs text-sand">Would match on: {st.matchOn}</span>
-                  </span>
-                )}
-              </button>
-            );
-          })}
-          {ORBS.map((orb) => {
-            const st = states[orb.id];
-            if (!st.sufficient || st.confirmed) return null;
-            return (
-              <button
-                key={`confirm-${orb.id}`}
-                onClick={() => confirmOrb(orb.id)}
-                className="w-full rounded-full border border-ember/50 bg-room px-4 py-2 text-sm font-semibold text-ember hover:bg-card"
-              >
-                Orb {orb.number} sounds like you? Yes, that&apos;s me ✓
-              </button>
-            );
-          })}
+                    {orb.number}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {!arriving && currentState.sufficient && !currentState.confirmed && (
+            <button
+              onClick={() => confirmOrb(currentId)}
+              className="mt-2 w-full shrink-0 rounded-full border border-ember/50 bg-room px-4 py-2 text-sm font-semibold text-ember hover:bg-card"
+            >
+              This sounds like you? Yes, that&apos;s me ✓
+            </button>
+          )}
+
+          <p className="mt-2 shrink-0 truncate text-[11px] text-sand">
+            {arriving
+              ? ARRIVAL_QUESTIONS[arrivalStep].hint
+              : currentState.sufficient
+                ? `Mirror heard: ${currentState.paraphrase ?? ""}`
+                : `Sufficient means: ${current.sufficientMeans}`}
+          </p>
+          <textarea
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            rows={2}
+            placeholder={
+              arriving
+                ? "Tell me plainly — there's no wrong answer…"
+                : "Tell me a real moment — a time, a place, a decision…"
+            }
+            className="mt-1 w-full shrink-0 resize-none rounded-xl border border-line bg-card p-3 text-sm leading-relaxed text-cream placeholder:text-sand/60 outline-none focus:border-ember"
+          />
+          <button
+            onClick={sendAnswer}
+            disabled={!draft.trim() || sending}
+            className="mt-2 w-full shrink-0 rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-night disabled:opacity-40 hover:bg-emberdeep"
+          >
+            {sending ? "Listening…" : arriving ? "Answer" : "Tell the Mirror"}
+          </button>
         </section>
       )}
 
-      <section className="space-y-3">
-        <h2 className="text-sm font-semibold uppercase tracking-wide text-sand">
-          {arriving
-            ? `Arriving — ${ARRIVAL_QUESTIONS[arrivalStep].question}`
-            : `Talking with the Mirror — Orb ${current.number}: ${current.name}`}
-        </h2>
-        <div className="space-y-3 rounded-2xl border border-line bg-card p-4">
-          {orbChat.slice(-8).map((m, i) => (
-            <div
-              key={i}
-              className={`max-w-[90%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm leading-relaxed ${
-                m.from === "mirror" ? "bg-room text-cream/90 ring-1 ring-line" : "ml-auto bg-ember text-night"
-              }`}
-            >
-              {m.text}
-            </div>
-          ))}
-          {sending && <p className="text-sm italic text-sand">The Mirror is listening…</p>}
-        </div>
-        {!arriving && (
-          <p className="text-xs leading-relaxed text-sand">
-            Sufficient means: {current.sufficientMeans} Not enough: {current.notSufficient}
-          </p>
-        )}
-        {arriving && (
-          <p className="text-xs leading-relaxed text-sand">{ARRIVAL_QUESTIONS[arrivalStep].hint}</p>
-        )}
-        <textarea
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          rows={4}
-          placeholder={
-            arriving
-              ? "Tell me plainly — there's no wrong answer…"
-              : "Tell me a real moment — a time, a place, a decision…"
-          }
-          className="w-full rounded-xl border border-line bg-card p-3 text-sm leading-relaxed text-cream placeholder:text-sand/60 outline-none focus:border-ember"
-        />
+      {/* Pager — Back / Next, always on screen. */}
+      <section className="mt-2 flex shrink-0 items-center justify-between gap-2">
         <button
-          onClick={sendAnswer}
-          disabled={!draft.trim() || sending}
-          className="w-full rounded-full bg-ember px-5 py-3 text-sm font-semibold text-night disabled:opacity-40 hover:bg-emberdeep"
+          onClick={goBack}
+          disabled={!canGoBack}
+          className="rounded-full border border-line bg-card px-4 py-2 text-sm font-semibold text-cream disabled:opacity-30"
         >
-          {sending ? "Listening…" : arriving ? "Answer" : "Tell the Mirror"}
+          ← Back
         </button>
-        <button onClick={reset} className="w-full text-center text-xs text-sand underline underline-offset-2">
-          Start over (clears the demo orbs and arrival)
+        <Link href="/foundations" className="text-xs text-sand underline underline-offset-2">
+          Foundations
+        </Link>
+        {nextLabel && (
+          <button
+            onClick={goNext}
+            disabled={nextDisabled}
+            className="rounded-full bg-ember px-4 py-2 text-sm font-semibold text-night disabled:opacity-30 hover:bg-emberdeep"
+          >
+            {nextLabel}
+          </button>
+        )}
+        <button onClick={reset} className="text-xs text-sand underline underline-offset-2">
+          Start over
         </button>
       </section>
     </div>
