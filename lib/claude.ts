@@ -35,7 +35,7 @@ export async function callClaude(messages: ClaudeMessage[]): Promise<string | nu
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
+        model: "claude-haiku-5-5",
         max_tokens: 400,
         system: MIRROR_SYSTEM_PROMPT,
         messages,
