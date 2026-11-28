@@ -54,21 +54,21 @@ export function checkSufficient(orb: OrbDefinition, answers: string[]): { suffic
 
   if (words < 30) {
     sufficient = false;
-    reasons.push(`That's ${words} words so far — a story needs a little more room than that.`);
+    reasons.push(`That's ${words} words — a story needs a little more room.`);
   }
   if (!STORY_MARKERS.test(joined)) {
     sufficient = false;
-    reasons.push("I haven't heard a real moment yet — a time, a place, a person, a decision.");
+    reasons.push("I need a real moment — a time, a place, a decision.");
   }
   if (!TRADE_OFF_MARKERS.test(joined)) {
     sufficient = false;
-    reasons.push("I haven't heard what you needed, or what you wouldn't bend on.");
+    reasons.push("What did you need — or what wouldn't you bend on?");
   }
   if (orb.needsSignal && !orb.needsSignal.some((s) => joined.toLowerCase().includes(s))) {
     sufficient = false;
-    reasons.push("I still don't know your pace — soon, slow, messages first, or meeting in person?");
+    reasons.push("And your pace — soon, slow, messages first?");
   }
-  if (sufficient) reasons.push("That's a real story, with a need behind it. I've got enough on this one.");
+  if (sufficient) reasons.push("That's a real story, with a need behind it. Got enough on this one.");
   return { sufficient, reasons };
 }
 
@@ -82,15 +82,15 @@ function paraphraseFor(orb: OrbDefinition, answers: string[]): string {
   const snippet = firstSentence(joined);
   switch (orb.id) {
     case "who-you-are":
-      return `What I hear is someone who thinks through a decision before acting on it — ${snippet}`;
+      return `Someone who thinks before acting — ${snippet}`;
     case "how-you-connect":
-      return `What I hear is that closeness matters to you, and so does saying what you need — ${snippet}`;
+      return `Closeness matters to you, and so does saying what you need — ${snippet}`;
     case "what-you-care-about":
-      return `What I hear is a value you'd actually pay for — ${snippet}`;
+      return `A value you'd actually pay for — ${snippet}`;
     case "how-you-live":
-      return `What I hear is a real rhythm to your week — ${snippet}`;
+      return `A real rhythm to your week — ${snippet}`;
     case "what-you-are-looking-for":
-      return `What I hear is a clear intent and pace — ${snippet}`;
+      return `Clear intent and pace — ${snippet}`;
     default:
       return snippet;
   }
@@ -122,7 +122,7 @@ export function draftMirrorReply(orbId: OrbId, answers: string[]): MirrorReply {
 
   if (sufficient) {
     return {
-      text: `I think I've got enough on this one — here's what I heard. ${paraphrase} One thing I'd use from this to match you: ${matchOn.toLowerCase()}. If that doesn't sound like you, tell me and we'll fix it.`,
+      text: `Got enough on this one. ${paraphrase} I'd match you on ${matchOn.toLowerCase()}. If that's off, tell me and we'll fix it.`,
       paraphrase,
       matchOn,
       sufficient: true,
@@ -143,4 +143,4 @@ export function draftMirrorReply(orbId: OrbId, answers: string[]): MirrorReply {
 }
 
 export const MIRROR_INTRO =
-  "Hello — welcome to the circle. Let's start building your circle — but first, we must build YOU.\n\nI'm the Mirror. I build your profile with you, by conversation, to find the core of who you really are. No photos, ever. No income, no wealth — everyone stands on the same floor here.\n\nAnd no carrot: we never dangle a life you could have, and we never charge to see who liked you. That's in our Foundations, if you want it in writing.\n\nFirst, I want to know why you're here — that tells me how to treat you. Then we'll go orb by orb, two quick choices each: I ask a sharp question, you tap the side that's you, and I tell you what it means. No essays, no interviews. When all five are full, the gate opens — and first, I introduce you to yourself. Then, as you walk, I'll introduce you to people one at a time, never a flood — and each one joins your Circle and stays. No swiping anyone away, no conversation starters, no accept or pass: in real life you don't pass on a person.";
+  "Hello — welcome to the circle. First, we build YOU.\n\nI'm the Mirror. I get to know you by talking, then I introduce you to people — one at a time, never a flood. No photos. No income, no wealth — same floor for everyone.\n\nNo carrot, either: we never dangle a life you could have, and we never charge to see who liked you.\n\nFirst, why are you here? Then two quick choices per orb. When all five are full, the gate opens — and first, you meet yourself.";

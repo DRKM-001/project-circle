@@ -22,17 +22,17 @@ export const ARRIVAL_QUESTIONS: { key: keyof ArrivalAnswers; question: string; h
   {
     key: "why",
     question: "Why are you here?",
-    hint: "Say it plainly — there's no wrong answer, and it tells me how to treat you from here on.",
+    hint: "No wrong answer. It tells me how to treat you.",
   },
   {
     key: "lookingFor",
     question: "What are you looking for?",
-    hint: "A real connection? Something serious? Someone to build with? However it sounds in your own words.",
+    hint: "In your own words.",
   },
   {
     key: "experience",
     question: "What's your experience with dating been like?",
-    hint: "The apps, the dates, the good and the bad — whatever's true for you.",
+    hint: "The good and the bad — whatever's true.",
   },
 ];
 
@@ -49,23 +49,23 @@ export function arrivalReply(key: keyof ArrivalAnswers, answer: string): string 
   const lower = answer.toLowerCase();
   if (key === "why") {
     if (/last chance|one last|giving .* (one|another) (try|shot|chance)/.test(lower)) {
-      return "I understand — you've been through the wringer with dating apps, and you're giving it one last real try. That takes honesty. I'll remember that about you.";
+      return "I get it — you've been through the wringer, and this is one last real try. I'll remember that.";
     }
     if (/settle/.test(lower)) {
-      return "I understand. You want to settle down with someone real — not another round of almosts. That's a clear place to start from.";
+      return "Got it. You want to settle down with someone real — not another round of almosts.";
     }
-    return `I understand. ${firstSentence(answer)} — thank you for saying it plainly. That's where we'll start.`;
+    return `I get it. ${firstSentence(answer)} — that's where we start.`;
   }
   if (key === "lookingFor") {
     if (/serious|long[- ]term|settle|real connection|true connection/.test(lower)) {
-      return "I understand — you're looking for something serious, a real connection, not a fling. I'll hold you to that standard when I introduce you to people.";
+      return "Got it — something serious, a real connection. I'll hold you to that when I introduce you to people.";
     }
-    return `I understand. ${firstSentence(answer)} — noted. I'll keep that in front of me as we build you.`;
+    return `Got it. ${firstSentence(answer)} — I'll keep that in front of me.`;
   }
   if (/frustrat|tired|sick of|swip|ghost|shallow|noise|exhaust/.test(lower)) {
-    return "I understand. The swiping, the noise, the feeling of being a profile instead of a person — that's exactly what we're not doing here. No flood, no feed. One person at a time, properly introduced — and only after you've met yourself first.";
+    return "I get it. The swiping, the noise, being a profile instead of a person — we're not doing that here. One person at a time, and only after you've met yourself first.";
   }
-  return `I understand. ${firstSentence(answer)} — thank you for trusting me with that. It matters more than you might think.`;
+  return `I get it. ${firstSentence(answer)} — thanks for trusting me with that.`;
 }
 
 export interface StoryLine {
