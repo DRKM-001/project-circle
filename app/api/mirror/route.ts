@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const claudeText = await callClaude([
     {
       role: "user",
-      content: `Orb: ${orb.name}. The user said:\n${answers.map((a) => `- ${a}`).join("\n")}\n\nReply as the Mirror: paraphrase what you heard in one or two sentences, name one thing you would match on, and either confirm this orb is sufficient or ask one more question. Never ask about income, wealth or photos.`,
+      content: `Orb: ${orb.name}. The user said (free text, "actually, it's more like…" — the strategic questions are handled client-side):\n${answers.map((a) => `- ${a}`).join("\n")}\n\nReply as the Mirror: paraphrase what you heard in one or two sentences, name one thing you would match on, and either confirm this orb is sufficient or ask one more strategic question — a sharp choice between two poles, never an open-ended essay prompt. Never ask about income, wealth or photos.`,
     },
   ]);
 

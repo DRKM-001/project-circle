@@ -117,7 +117,14 @@ export function buildStoryLines(
   const order: OrbId[] = ["who-you-are", "how-you-connect", "what-you-care-about", "how-you-live", "what-you-are-looking-for"];
   for (const id of order) {
     const st = states[id];
-    if (st.sufficient && st.paraphrase) {
+    // Primary path: confirmed strategic pieces — each one is a story line
+    // the user already said "yes, that's me" to, so it's confirmed by definition.
+    if (st.pieces && st.pieces.length > 0) {
+      for (const piece of st.pieces) {
+        lines.push({ id: `orb-${id}-${piece.questionId}`, text: piece.storyLine, confirmed: true, source: id });
+      }
+    } else if (st.sufficient && st.paraphrase) {
+      // Free-text fallback path: one paraphrase line per orb.
       lines.push({ id: `orb-${id}`, text: st.paraphrase, confirmed: Boolean(st.confirmed), source: id });
     }
   }

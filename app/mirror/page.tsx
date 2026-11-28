@@ -14,6 +14,7 @@ import {
   buildStoryLines,
   type ArrivalAnswers,
 } from "@/lib/story";
+import { nextQuestion, confirmPiece, PIECES_FOR_SUFFICIENT, type ConfirmedPiece } from "@/lib/questions";
 
 const STORAGE_KEY = "project-circle-v0-orbs";
 const ARRIVAL_KEY = "project-circle-v0-arrival";
@@ -103,7 +104,10 @@ export default function MirrorPage() {
       arrival.why,
       arrival.lookingFor,
       arrival.experience,
-      ...ORBS.flatMap((o) => states[o.id].answers),
+      ...ORBS.flatMap((o) => [
+        ...states[o.id].answers,
+        ...(states[o.id].pieces ?? []).map((pc) => `${pc.trait} ${pc.storyLine}`),
+      ]),
     ].join(" ");
     return deriveAvatarTraits(allText);
   }, [arrival, states]);
@@ -111,6 +115,8 @@ export default function MirrorPage() {
   const arrivalAnswered = arriving && arrival[ARRIVAL_QUESTIONS[arrivalStep].key].trim() !== "";
   const lastStory = storyLines[storyLines.length - 1];
   const currentState = states[currentId];
+  const currentPieces: ConfirmedPiece[] = currentState.pieces ?? [];
+  const currentQuestion = !currentState.sufficient ? nextQuestion(currentId, currentPieces) : undefined;
 
   async function sendAnswer() {
     const text = draft.trim();
@@ -164,6 +170,31 @@ export default function MirrorPage() {
       },
     }));
     setSending(false);
+  }
+
+  /** Tap a pole: lock the piece, teach the trait, write the story line. */
+  function answerPole(poleId: "A" | "B") {
+    if (arriving || showGate || !currentQuestion || sending) return;
+    const piece = confirmPiece(currentQuestion, poleId);
+    const pole = poleId === "A" ? currentQuestion.poleA : currentQuestion.poleB;
+    const pieces = [...currentPieces, piece];
+    const sufficient = pieces.length >= PIECES_FOR_SUFFICIENT;
+    const paraphrase = pieces.map((pc) => pc.storyLine).join(" ");
+    setChat((c) => [
+      ...c,
+      { from: "you", text: pole.label },
+      { from: "mirror", text: `Yes — ${piece.trait.toLowerCase()} fits you. ${piece.knowledge}` },
+    ]);
+    setStates((st) => ({
+      ...st,
+      [currentId]: {
+        ...st[currentId],
+        pieces,
+        sufficient,
+        paraphrase,
+        matchOn: st[currentId].matchOn || current.matchingRole,
+      },
+    }));
   }
 
   function startOrb(id: OrbId) {
@@ -393,6 +424,45 @@ export default function MirrorPage() {
             </div>
           )}
 
+          {!arriving && !currentState.sufficient && currentQuestion && (
+            <div className="mt-2 shrink-0 rounded-2xl border border-ember/40 bg-room p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-ember">
+                Piece {currentPieces.length + 1} of {PIECES_FOR_SUFFICIENT}
+              </p>
+              <p className="mt-1 text-xs italic leading-relaxed text-sand">{currentQuestion.hypothesis}</p>
+              <p className="mt-1 text-sm font-semibold leading-snug text-cream">{currentQuestion.question}</p>
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <button
+                  onClick={() => answerPole("A")}
+                  className="rounded-xl border border-line bg-card px-3 py-2.5 text-sm font-semibold text-cream hover:border-ember"
+                >
+                  {currentQuestion.poleA.label}
+                </button>
+                <button
+                  onClick={() => answerPole("B")}
+                  className="rounded-xl border border-line bg-card px-3 py-2.5 text-sm font-semibold text-cream hover:border-ember"
+                >
+                  {currentQuestion.poleB.label}
+                </button>
+              </div>
+              <p className="mt-2 text-center text-[11px] text-sand">
+                Not quite either? Tell me below — “actually, it’s more like…”
+              </p>
+            </div>
+          )}
+
+          {!arriving && currentState.sufficient && (
+            <div className="mt-2 shrink-0 rounded-2xl border border-ember/40 bg-room p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-ember">Orb complete ✓</p>
+              <p className="mt-1 text-sm leading-relaxed text-cream/90">{currentState.paraphrase}</p>
+              {currentPieces.length > 0 && (
+                <p className="mt-1 text-xs text-sand">
+                  Locked pieces: {currentPieces.map((pc) => pc.trait).join(" · ")}
+                </p>
+              )}
+            </div>
+          )}
+
           {!arriving && currentState.sufficient && !currentState.confirmed && (
             <button
               onClick={() => confirmOrb(currentId)}
@@ -416,7 +486,7 @@ export default function MirrorPage() {
             placeholder={
               arriving
                 ? "Tell me plainly — there's no wrong answer…"
-                : "Tell me a real moment — a time, a place, a decision…"
+                : "Actually, it's more like… (or tap a side above)"
             }
             className="mt-1 w-full shrink-0 resize-none rounded-xl border border-line bg-card p-3 text-sm leading-relaxed text-cream placeholder:text-sand/60 outline-none focus:border-ember"
           />
