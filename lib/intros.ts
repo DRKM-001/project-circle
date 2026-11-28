@@ -1,8 +1,9 @@
 // First intro cards — SAMPLE data for the v0 prototype only.
 // These are fictional demo people, clearly labelled as samples, so Greg can
 // feel the intro card without any real user data. No photos anywhere.
-// Accept/pass is the blueprint's mutual opt-in as a toggleable default —
-// swappable, not settled (Greg, 2026-11-27).
+// No conversation starters, no accept/pass — people the seer introduces
+// join your Circle and stay (Greg, 2026-11-28). Introduced ≠ met yet:
+// how you interact with them is still undecided.
 
 export interface BigFive {
   openness: number;
@@ -19,7 +20,6 @@ export interface SampleIntro {
   bigFive: BigFive;
   whyYouWouldVibe: string;
   sharedContext: string;
-  starter: string;
   /** Which orbs drove this intro, so the user can see the reasoning. */
   matchedOn: string[];
 }
@@ -33,7 +33,6 @@ export const SAMPLE_INTROS: SampleIntro[] = [
     whyYouWouldVibe:
       "You both decide with your gut and then check it against your values — and you both say what you need instead of letting it sit. She looks for the same kind of closeness you described: steady, direct, no games.",
     sharedContext: "Slow mornings, long walks, and a week that leaves room for people.",
-    starter: "Ask her about the decision she almost didn't make — and what changed her mind.",
     matchedOn: ["Who you are", "How you connect", "How you live"],
   },
   {
@@ -44,7 +43,6 @@ export const SAMPLE_INTROS: SampleIntro[] = [
     whyYouWouldVibe:
       "He's an introvert who goes deep with a few people rather than wide with many — the same shape of connection you described. Your non-negotiables line up, and your paces match: slow to start, serious once it starts.",
     sharedContext: "Recharges alone, shows up fully for the people he chooses.",
-    starter: "Ask him what he's building when nobody's watching.",
     matchedOn: ["How you connect", "What you care about", "What you're looking for"],
   },
   {
@@ -55,12 +53,9 @@ export const SAMPLE_INTROS: SampleIntro[] = [
     whyYouWouldVibe:
       "She brings the steadiness you said you want — reliable, consistent, says what she'll do and does it. You both want security to mean showing up, not showing off.",
     sharedContext: "Early riser, keeps her word, laughs easily once the day is done.",
-    starter: "Ask her about a promise she kept that cost her something.",
     matchedOn: ["Who you are", "What you care about", "How you live"],
   },
 ];
-
-export type IntroDecision = "pending" | "accepted" | "passed";
 
 export const BIG_FIVE_LABELS: { key: keyof BigFive; label: string }[] = [
   { key: "openness", label: "Openness" },

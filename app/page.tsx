@@ -13,7 +13,7 @@ export default function Home() {
         <p className="mt-1 text-sm leading-snug text-sand">
           Let&apos;s start building your circle — but first, we must build{" "}
           <span className="font-semibold text-cream">YOU</span>. The Mirror
-          walks with you and introduces you to a few people, not a flood.
+          walks with you — first you meet yourself, then people, one at a time.
         </p>
       </section>
 
@@ -48,7 +48,7 @@ export default function Home() {
         </ol>
         <p className="mt-1.5 text-[11px] leading-relaxed text-sand">
           One real story per orb — a moment, not adjectives. All five full →
-          the gate opens → 2–3 intros. No carrot: we never dangle a life you
+          the gate opens → you meet yourself first, then people one at a time. No carrot: we never dangle a life you
           could have, and we never charge to see who liked you.{" "}
           <Link href="/foundations" className="font-semibold text-ember underline underline-offset-2">
             Read the Foundations →

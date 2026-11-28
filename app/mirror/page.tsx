@@ -347,15 +347,15 @@ export default function MirrorPage() {
             <>
               <h2 className="font-serif text-xl font-bold text-ember">The gate is open.</h2>
               <p className="mt-2 text-sm leading-relaxed text-cream/85">
-                All five orbs are sufficient — I know you well enough to
-                introduce you properly. The gate wasn&apos;t blocking you; it
-                was protecting the intro.
+                All five orbs are sufficient — I know you well enough to show
+                you to yourself. First, meet YOU. Then, as you walk, you&apos;ll
+                meet people one at a time — never a flood.
               </p>
               <Link
-                href="/intros"
+                href="/my-story"
                 className="mt-4 block rounded-full bg-ember px-5 py-3 text-center text-sm font-semibold text-night hover:bg-emberdeep"
               >
-                Meet your first 2–3 intros →
+                Meet yourself →
               </Link>
             </>
           ) : (

@@ -22,6 +22,10 @@ const PRINCIPLES: { title: string; body: string }[] = [
     body: "Matching is only on the core fundamentals — the five orbs. No income, no wealth, no lavish lifestyle in the mix. Everyone stands on the same floor.",
   },
   {
+    title: "People join your Circle and stay.",
+    body: "No accept, no pass, no swiping anyone away. When the seer introduces you to someone, they join your Circle — introduced, not yet met — and they don't disappear. In real life you don't pass on a person.",
+  },
+  {
     title: "The story has to sound like you.",
     body: "The Mirror builds your story with you, out loud, and you have to recognise it as true. If it doesn't sound like you, it's wrong — and we fix it.",
   },
@@ -36,7 +40,7 @@ export default function FoundationsPage() {
           What this app stands on.
         </h1>
         <p className="mt-1 text-sm leading-snug text-sand">
-          Six rules. They don&apos;t change when the app grows — they&apos;re
+          Seven rules. They don&apos;t change when the app grows — they&apos;re
           the reason it exists.
         </p>
       </section>

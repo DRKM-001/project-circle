@@ -63,7 +63,7 @@ export function arrivalReply(key: keyof ArrivalAnswers, answer: string): string 
     return `I understand. ${firstSentence(answer)} — noted. I'll keep that in front of me as we build you.`;
   }
   if (/frustrat|tired|sick of|swip|ghost|shallow|noise|exhaust/.test(lower)) {
-    return "I understand. The swiping, the noise, the feeling of being a profile instead of a person — that's exactly what we're not doing here. No flood, no feed. Just a few people, properly introduced.";
+    return "I understand. The swiping, the noise, the feeling of being a profile instead of a person — that's exactly what we're not doing here. No flood, no feed. One person at a time, properly introduced — and only after you've met yourself first.";
   }
   return `I understand. ${firstSentence(answer)} — thank you for trusting me with that. It matters more than you might think.`;
 }
