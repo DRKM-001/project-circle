@@ -10,7 +10,7 @@ export default function IntrosPage() {
   const [mutualOptIn, setMutualOptIn] = useState(true);
 
   return (
-    <div className="space-y-5">
+    <div className="h-full space-y-5 overflow-y-auto pb-4">
       <section className="space-y-2">
         <h1 className="font-serif text-2xl font-bold leading-tight text-cream">Your first introductions</h1>
         <p className="text-sm leading-relaxed text-sand">

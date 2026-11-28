@@ -51,8 +51,8 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="space-y-5">
-      <section className="space-y-2">
+    <div className="flex h-full min-h-0 flex-col justify-center gap-4 overflow-hidden">
+      <section className="shrink-0 space-y-2">
         <h1 className="font-serif text-2xl font-bold leading-tight">Sign in</h1>
         <p className="text-sm leading-relaxed text-sand">
           Passwordless. Phone OTP or an email magic link — no password to
