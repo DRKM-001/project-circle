@@ -29,13 +29,11 @@ export const ORBS: OrbDefinition[] = [
     number: 1,
     name: "Who you are",
     short: "Core personality — how you think and decide.",
-    prompt:
-      "I'll ask you a few sharp questions — tap the side that's you, and I'll tell you what it means.",
+    prompt: "A few sharp questions. Tap the side that's you.",
     followUp:
-      "That's a good start. Can you give me one more moment — a time you acted on instinct, or went against what people expected of you?",
-    sufficientMeans:
-      "Two confirmed pieces — two moments where you tapped a side and said 'yes, that's me'.",
-    notSufficient: 'Adjectives only ("I\'m chill", "I\'m driven") or an MBTI letter with no story behind it.',
+      "One more moment — a time you acted on instinct, or went against what people expected of you?",
+    sufficientMeans: "Two confirmed pieces.",
+    notSufficient: 'Adjectives only, or an MBTI letter with no story.',
     matchingRole: "Compatibility core — with Orb 2, decides who you'd actually vibe with.",
   },
   {
@@ -43,13 +41,11 @@ export const ORBS: OrbDefinition[] = [
     number: 2,
     name: "How you connect",
     short: "Closeness, conflict, what you need from someone.",
-    prompt:
-      "A few sharp questions about how you connect — tap the side that's you.",
+    prompt: "How you connect — tap the side that's you.",
     followUp:
-      "Thank you for that. What did you need in that moment — and did you say it out loud?",
-    sufficientMeans:
-      "Two confirmed pieces about how you connect.",
-    notSufficient: '"I like deep conversations" or a generic attachment label with no moment behind it.',
+      "What did you need in that moment — and did you say it out loud?",
+    sufficientMeans: "Two confirmed pieces.",
+    notSufficient: '"I like deep conversations" with no moment behind it.',
     matchingRole: "Compatibility core — with Orb 1, decides who you'd actually vibe with.",
   },
   {
@@ -57,13 +53,11 @@ export const ORBS: OrbDefinition[] = [
     number: 3,
     name: "What you care about",
     short: "Values, direction, non-negotiables.",
-    prompt:
-      "A few sharp questions about what you care about — tap the side that's you.",
+    prompt: "What you care about — tap the side that's you.",
     followUp:
-      "And what's one thing you won't compromise on in a partner — not a preference, a real non-negotiable?",
-    sufficientMeans:
-      "Two confirmed pieces about what you care about.",
-    notSufficient: "A list of interests or causes with no stakes.",
+      "One thing you won't compromise on — a real non-negotiable, not a preference.",
+    sufficientMeans: "Two confirmed pieces.",
+    notSufficient: "A list of interests with no stakes.",
     matchingRole: "Veto layer — shared direction and non-negotiables filter people out before vibe is considered.",
   },
   {
@@ -71,12 +65,10 @@ export const ORBS: OrbDefinition[] = [
     number: 4,
     name: "How you live",
     short: "Energy, social rhythm, humour, everyday life.",
-    prompt:
-      "A few sharp questions about how you live — tap the side that's you.",
+    prompt: "How you live — tap the side that's you.",
     followUp:
-      "What makes you laugh — and what does a week look like when it's going badly?",
-    sufficientMeans:
-      "Two confirmed pieces about how you live.",
+      "What makes you laugh — and what does a bad week look like?",
+    sufficientMeans: "Two confirmed pieces.",
     notSufficient: '"I like going out / staying in" with no texture.',
     matchingRole: "Weekly-rhythm fit — whether two people would enjoy the same ordinary week.",
   },
@@ -85,13 +77,11 @@ export const ORBS: OrbDefinition[] = [
     number: 5,
     name: "What you're looking for",
     short: "Intent and pace — plus physical preferences, in words.",
-    prompt:
-      "A few sharp questions about what you're looking for — tap the side that's you. Physical preferences in words, never photos.",
+    prompt: "What you're looking for — tap the side that's you. Preferences in words, never photos.",
     followUp:
-      "To be clear on pace: are you looking to meet soon, take it slow over messages first, or something in between?",
-    sufficientMeans:
-      "Two confirmed pieces about intent and pace.",
-    notSufficient: '"See where it goes" with no pace at all.',
+      "Pace, plainly: meet soon, or slow over messages first?",
+    sufficientMeans: "Two confirmed pieces.",
+    notSufficient: '"See where it goes" with no pace.',
     matchingRole: "Pace gate — two people can be compatible and still wrong for each other right now if their intent or pace differ.",
     needsSignal: ["soon", "slow", "fast", "take my time", "meet", "message", "in person", "gradual", "right away", "no rush"],
   },

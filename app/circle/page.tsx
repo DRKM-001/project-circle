@@ -25,53 +25,42 @@ export default function CirclePage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <section className="shrink-0 space-y-1">
-        <h1 className="font-serif text-2xl font-bold leading-tight text-cream">Your Circle</h1>
-        <p className="text-sm leading-relaxed text-sand">
-          The people the seer has introduced you to — and they stay. No
-          passing, no swiping anyone away. Introduced isn&apos;t met yet:
-          you&apos;ll meet when the time is right.
-        </p>
-        <p className="text-xs font-semibold text-ember">
+      <section className="shrink-0">
+        <h1 className="font-serif text-3xl font-bold leading-tight text-cream">Your Circle</h1>
+        <p className="mt-2 text-base leading-relaxed text-sand">They stay. Introduced isn&apos;t met yet.</p>
+        <p className="mt-1 text-xs text-sand/70">
           {members.length === 0
             ? "Empty for now"
-            : `${members.length} ${members.length === 1 ? "person" : "people"} in your Circle`}
+            : `${members.length} ${members.length === 1 ? "person" : "people"}`}
         </p>
       </section>
 
       {members.length === 0 ? (
-        <section className="mt-3 flex min-h-0 flex-1 flex-col justify-center rounded-2xl border border-line bg-card p-4">
-          <p className="text-sm leading-relaxed text-cream/90">
-            Your Circle is empty for now — and that&apos;s right. The seer
-            only brings someone in when he&apos;s confident there&apos;s a
-            purpose for this one person.
+        <section className="mt-5 flex min-h-0 flex-1 flex-col justify-center">
+          <p className="font-serif text-xl leading-relaxed text-cream/90">
+            Empty for now — and that&apos;s right.
           </p>
           <p className="mt-2 text-sm leading-relaxed text-sand">
-            Keep building you in the Mirror. As you walk, people will
-            arrive — one at a time — and each one stays.
+            The seer only brings someone in when he&apos;s sure there&apos;s a purpose.
           </p>
           <Link
             href="/mirror"
-            className="mt-4 block rounded-full bg-ember px-5 py-2.5 text-center text-sm font-semibold text-night hover:bg-emberdeep"
+            className="mt-5 block rounded-full bg-ember px-5 py-3 text-center text-base font-semibold text-night hover:bg-emberdeep"
           >
             Back to the Mirror →
           </Link>
         </section>
       ) : (
-        <div className="mt-3 min-h-0 flex-1 space-y-3 overflow-y-auto pb-2">
+        <div className="mt-4 min-h-0 flex-1 space-y-3 overflow-y-auto pb-2">
           {members.map((intro) => (
             <IntroCard key={intro.id} intro={intro} inCircle showWelcome={false} />
           ))}
         </div>
       )}
 
-      <p className="mt-2 shrink-0 text-center text-xs leading-relaxed text-sand/70">
+      <p className="mt-3 shrink-0 text-center text-xs text-sand/70">
         <Link href="/intros" className="underline underline-offset-2">
-          Keep walking — who&apos;s next →
-        </Link>{" "}
-        ·{" "}
-        <Link href="/my-story" className="underline underline-offset-2">
-          Back to My Story →
+          Keep walking →
         </Link>
       </p>
     </div>

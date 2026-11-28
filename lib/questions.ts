@@ -78,7 +78,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 22,
       trait: "Introversion",
       knowledge:
-        "Good — that's a strength, not a limitation. Introverts process things deeply before they speak, and they go deep with a few people instead of wide with many. The world is full of introverts running things quietly; they just don't announce it. People who get you will feel the difference: with you, attention is real, not performed.",
+        "That's a strength, not a limit. You go deep with a few people instead of wide with many — and when you give someone your attention, it's real.",
       storyLine: "You recharge in quiet — a calm evening does more for you than a crowded room.",
     },
     poleB: {
@@ -89,7 +89,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 78,
       trait: "Extroversion",
       knowledge:
-        "Good — you get your energy from people. A room full of conversation charges you up instead of draining you, and that makes you easy to be around: you bring the energy, you make the first move, you make a room feel alive. The trick is finding people who love that energy instead of competing with it.",
+        "You get energy from people — a full room charges you. You make rooms feel alive, and the right people will love that about you.",
       storyLine: "You recharge around people — a lively room charges you up.",
     },
   },
@@ -106,7 +106,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 28,
       trait: "Clear-headed",
       knowledge:
-        "That's a steady way to live. Head-first people don't get swept along by the moment — they weigh it, they see the second-order effects, and when they commit, they mean it. The people who love you will lean on that steadiness when things get messy, because you don't panic, you think.",
+        "Steady. You weigh things before you commit, so when you move, you mean it. People lean on that when things get messy.",
       storyLine: "You decide with your head first — you weigh things before you commit.",
     },
     poleB: {
@@ -117,7 +117,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 72,
       trait: "Heart-led",
       knowledge:
-        "That's a brave way to live. Heart-led people know what they want before they can explain why, and that instinct is usually right — it's years of experience compressed into a feeling. The people who love you will trust that compass, because when you say something feels right, it usually is.",
+        "Brave. You know what you want before you can explain why — and that instinct is usually right.",
       storyLine: "You decide with your heart first — you know what feels right before you can explain why.",
     },
   },
@@ -134,7 +134,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 32,
       trait: "Decisive",
       knowledge:
-        "Decisive people move. They'd rather make a call and course-correct than sit in indecision — and in real life, that's how things actually get done. A wrong turn you can fix beats a perfect plan you never start. The people around you will feel that momentum.",
+        "You move. A call you can fix beats a perfect plan you never start — and people feel that momentum.",
       storyLine: "You decide fast and adjust as you go — you'd rather move than sit in indecision.",
     },
     poleB: {
@@ -145,7 +145,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 68,
       trait: "Deliberate",
       knowledge:
-        "Deliberate people don't rush, and that's rare. You sit with a decision until it holds up from every angle — which means when you do move, you move with conviction, and people can rely on it. In a world that rewards the quick answer, a slow, sure one is a kind of strength.",
+        "You don't rush, and that's rare. When you move, you move with conviction, and people can rely on it.",
       storyLine: "You sit with a decision until you're sure — when you move, you mean it.",
     },
   },
@@ -162,7 +162,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 25,
       trait: "Intuitive",
       knowledge:
-        "Gut instinct isn't magic — it's pattern recognition. Years of living have taught you what to notice, and your gut reads it before your words catch up. Intuitive people see the shape of a situation fast, and that saves them from a lot of bad deals, bad dates, and bad decisions.",
+        "Your gut is pattern recognition — years of living, read fast. It saves you from bad deals and bad dates.",
       storyLine: "You trust your gut — you see the shape of a situation before you can explain it.",
     },
     poleB: {
@@ -173,7 +173,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 75,
       trait: "Grounded",
       knowledge:
-        "Step-by-step people are hard to fool — including by themselves. You break things down, you check the pieces, and you don't let a good story override the facts. That groundedness is what makes people trust your judgement: you got there honestly, one step at a time.",
+        "Hard to fool, including by yourself. You check the pieces, so people trust how you got there.",
       storyLine: "You work things out step by step — you check the pieces before you trust the picture.",
     },
   },
@@ -192,7 +192,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 20,
       trait: "Depth-first",
       knowledge:
-        "Depth-first people don't collect friends, they keep them. You'd rather know three people properly than thirty people slightly — and the people you let in get the real you, not the small-talk version. That's the kind of closeness that actually lasts, because it's built on being known, not on being around.",
+        "You don't collect friends, you keep them. The people you let in get the real you — and that kind of closeness lasts.",
       storyLine: "You'd rather have a few deep friendships than a wide circle — you keep people properly, not slightly.",
     },
     poleB: {
@@ -203,7 +203,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 80,
       trait: "People-wide",
       knowledge:
-        "People-wide is a gift. You make rooms warmer just by being in them, you remember people, you connect people to each other — and a wide circle means you never run out of new energy. The trick is keeping a few close ones inside the wide circle, so someone knows the real you too.",
+        "You make rooms warmer and connect people to each other. Just keep a few close ones inside the wide circle too.",
       storyLine: "You love a wide circle — you make rooms warmer and connect people to each other.",
     },
   },
@@ -220,7 +220,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 30,
       trait: "Direct",
       knowledge:
-        "Direct people are easy to love, because nobody has to guess. Saying what you need isn't demanding — it's generous. It gives the other person a clear chance to show up for you, instead of failing a test they didn't know they were taking. Most relationship pain is just unspoken needs; you skip that.",
+        "Nobody has to guess with you. Saying what you need is generous — it gives the other person a clear chance to show up.",
       storyLine: "When you need something, you say it out loud — nobody has to guess with you.",
     },
     poleB: {
@@ -231,7 +231,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 70,
       trait: "Attentive",
       knowledge:
-        "People who hope to be noticed are usually the ones who notice others first. You pay attention — to moods, to small changes, to what someone didn't say — and you offer care without being asked. The thing to know: the right person will learn to read you the way you read them. It just takes one honest conversation to teach them.",
+        "You notice what others need without being asked. The right person will learn to read you the same way — one honest conversation teaches them.",
       storyLine: "You notice what others need without being asked — and you hope someone notices you the same way.",
     },
   },
@@ -248,7 +248,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 34,
       trait: "Straight to it",
       knowledge:
-        "People who go straight to it don't let things rot. A problem talked about the same day is a small problem; a problem left for a week becomes a story you tell yourself about the other person. Your instinct protects relationships — it keeps the air clear, even when the conversation is uncomfortable.",
+        "You don't let things rot. A problem talked about today stays small — and the air stays clear.",
       storyLine: "When there's a conflict, you talk it out right away — you don't let things rot.",
     },
     poleB: {
@@ -259,7 +259,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 66,
       trait: "Cool-off",
       knowledge:
-        "Taking space first isn't avoiding — it's wisdom. You know that words said hot can't be unsaid, so you cool down and come back with a clear head. The people who love you will learn that your silence in the moment isn't distance, it's you making sure the next thing you say is the true thing.",
+        "That's wisdom, not avoidance. You cool down so the next thing you say is the true thing.",
       storyLine: "When there's a conflict, you take space first — so the next thing you say is the true thing.",
     },
   },
@@ -276,7 +276,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 26,
       trait: "Close",
       knowledge:
-        "Close people love fully — they want to share the ordinary stuff, not just the big moments. The errands, the cooking, the quiet evenings: that's where you feel most connected. That kind of togetherness is what makes a relationship feel like home instead of an appointment.",
+        "You love fully — the ordinary shared days are where you feel most connected. That's what makes it feel like home.",
       storyLine: "You want a lot of togetherness — the ordinary shared days are where you feel most connected.",
     },
     poleB: {
@@ -287,7 +287,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 74,
       trait: "Independent",
       knowledge:
-        "Independent people love without clinging, and that's a gift. You keep your own life, your own friends, your own space — which means when you choose to be with someone, it's a real choice, not a need. The right person won't read your breathing room as distance. They'll read it as respect.",
+        "You love without clinging. When you choose to be with someone, it's a real choice — and the right person will read your space as respect.",
       storyLine: "You want breathing room — you keep your own life, so being together is a real choice.",
     },
   },
@@ -306,7 +306,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 29,
       trait: "Loyal",
       knowledge:
-        "Loyal people are the ones you want in your corner when it counts. You don't walk away when things get hard — you stay, you show up, you carry your share. That kind of loyalty is rare, and the people who've earned it from you know exactly how much it's worth, because you don't give it cheaply.",
+        "You stay when it's hard. That loyalty is rare, and the people who've earned it know exactly what it's worth.",
       storyLine: "Loyalty comes first for you — you stay and show up when things get hard.",
     },
     poleB: {
@@ -317,7 +317,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 71,
       trait: "Honest",
       knowledge:
-        "Honest people are the ones you can actually trust. You'd rather hear a hard truth than a comfortable lie, and you give the same to others. That sounds simple, but it's rare — most people soften everything. With you, people always know where they stand, and that safety is worth more than comfort.",
+        "People always know where they stand with you. A hard truth beats a comfortable lie — that safety is worth more than comfort.",
       storyLine: "Honesty comes first for you — you'd rather hear a hard truth than a comfortable lie.",
     },
   },
@@ -334,7 +334,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 31,
       trait: "Ambitious",
       knowledge:
-        "Ambitious people aren't chasing money or status — they're chasing the feeling of making something real. You want your life to add up to more than comfort, and that hunger pushes everyone around you to be better too. The trick is finding someone who loves the climb, not someone who just wants you at the top.",
+        "You're not chasing status — you're chasing making something real. Find someone who loves the climb, not just the top.",
       storyLine: "You're driven to build something bigger — you want your life to add up to more than comfort.",
     },
     poleB: {
@@ -345,7 +345,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 69,
       trait: "Content",
       knowledge:
-        "Content people have figured out something most people never do: enough is enough. You don't need the next thing to be happy — a good day, good people, a quiet evening, that's a full life. In a world that never stops selling you more, knowing what enough looks like is a kind of wisdom.",
+        "You've figured out what enough looks like. In a world that never stops selling you more, that's wisdom.",
       storyLine: "A good simple life is enough for you — you know what enough looks like.",
     },
   },
@@ -362,7 +362,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 23,
       trait: "Forgiving",
       knowledge:
-        "Forgiving people don't carry grudges — they know a grudge is just a weight you carry for someone else's mistake. You let things go, not because what happened was fine, but because your peace is worth more than being right. That lightness is what lets you start fresh with people, again and again.",
+        "You don't carry grudges — your peace is worth more than being right. That lightness lets you start fresh.",
       storyLine: "You lean toward forgiving and moving on — your peace is worth more than being right.",
     },
     poleB: {
@@ -373,7 +373,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 77,
       trait: "Fair-minded",
       knowledge:
-        "Fair-minded people believe things should be put right, not just forgotten. You don't hold a grudge for fun — you hold a standard. When someone makes it right, you let it go completely, because the balance is restored. That sense of fairness is what makes people trust you with the hard calls.",
+        "You hold a standard, not a grudge. When someone makes it right, you let it go completely — the balance is restored.",
       storyLine: "You lean toward making it right — when the balance is restored, you let it go completely.",
     },
   },
@@ -390,7 +390,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 27,
       trait: "Growth-minded",
       knowledge:
-        "Growth-minded people never really arrive — and that's the point. You're always learning, always becoming a slightly better version of yourself, and that motion keeps life interesting. The people who love you get to grow alongside you, which is a much better deal than standing still together.",
+        "You never really arrive — and that's the point. The people who love you get to grow alongside you.",
       storyLine: "You'd rather keep growing and changing — you're always becoming a slightly better version of yourself.",
     },
     poleB: {
@@ -401,7 +401,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 73,
       trait: "Steady",
       knowledge:
-        "Steady people know that building something good is only half the job — the other half is keeping it. You protect what you've made: your relationships, your routines, your peace. In a world that treats everything as disposable, someone who tends what they have is worth more than someone always chasing the next thing.",
+        "Building something good is only half the job — you keep it. Someone who tends what they have is worth more than someone always chasing the next thing.",
       storyLine: "You'd rather protect what you've built — you tend what you have instead of chasing the next thing.",
     },
   },
@@ -420,7 +420,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 30,
       trait: "Planned",
       knowledge:
-        "Planned people actually do the things they dream about. A plan isn't boring — it's how a good weekend happens instead of just passing by. You pick the place, you make the call, and everyone else is glad someone did. The people around you get more good days because you planned them.",
+        "A plan is how good weekends actually happen. Everyone else is glad someone made the call.",
       storyLine: "A perfect weekend has a plan for you — that's how good days actually happen.",
     },
     poleB: {
@@ -431,7 +431,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 70,
       trait: "Spontaneous",
       knowledge:
-        "Spontaneous people know how to find a good day without scheduling one. A free weekend isn't empty to you — it's open, and the best things happen in the open space: a walk that turns into dinner, a call that turns into a drive. That openness is what keeps life from going stale.",
+        "A free weekend isn't empty to you — it's open. The best things happen in the open space.",
       storyLine: "A perfect weekend has nothing planned for you — the best things happen in the open space.",
     },
   },
@@ -448,7 +448,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 24,
       trait: "Early riser",
       knowledge:
-        "Morning people get the world before it gets loud. The early hours are yours — clear-headed, unhurried, and you get more done before noon than most people do all day. There's a quiet discipline in it, and the people who share a morning with you get the best version of you.",
+        "You get the world before it gets loud. The people who share a morning with you get the best version of you.",
       storyLine: "You come alive in the morning — the early hours are your best hours.",
     },
     poleB: {
@@ -459,7 +459,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 76,
       trait: "Night owl",
       knowledge:
-        "Night owls do their best living after the world goes quiet. Late at night is when you think clearly, talk honestly, and feel most like yourself — no noise, no performance. The people who stay up with you get the real conversations, the ones that don't happen in daylight.",
+        "Late at night is when you think clearly and feel most like yourself. The people who stay up with you get the real conversations.",
       storyLine: "You come alive late at night — that's when you think clearly and feel most like yourself.",
     },
   },
@@ -476,7 +476,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 35,
       trait: "Quick wit",
       knowledge:
-        "Quick-wit people keep a room light. You catch the joke fast, you fire one back faster, and you make ordinary moments funnier just by being there. Humour like that isn't shallow — it's how you make people feel at ease, and feeling at ease is the start of everything.",
+        "You keep a room light. Humour like that is how you make people feel at ease — and ease is the start of everything.",
       storyLine: "You laugh easily — quick jokes land with you, and you make ordinary moments funnier.",
     },
     poleB: {
@@ -487,7 +487,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 65,
       trait: "Dry humour",
       knowledge:
-        "Dry humour is the quiet kind — it sneaks up on people. You don't laugh at everything, which makes it mean more when you do. The people who get your humour feel like insiders, because they are: dry wit is a shared language, and not everyone speaks it.",
+        "You don't laugh at everything, so it means more when you do. The people who get your humour feel like insiders.",
       storyLine: "You laugh at the dry and unexpected — you don't laugh at everything, so it means more when you do.",
     },
   },
@@ -504,7 +504,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 28,
       trait: "Solo recharge",
       knowledge:
-        "Recharging alone isn't withdrawing — it's refuelling. You give a lot during the week, and the quiet puts it back. The people who love you will learn that your alone time isn't distance, it's maintenance: you come back from it more present, not less.",
+        "That's refuelling, not withdrawing. You come back from quiet more present, not less.",
       storyLine: "After a hard week, you recharge alone — the quiet puts back what the week took out.",
     },
     poleB: {
@@ -515,7 +515,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 72,
       trait: "Social recharge",
       knowledge:
-        "Recharging with people means your energy comes from connection. A hard week gets lighter when you're with your people — talking, laughing, being around the ones who get you. That's a strength: you don't hide when things are hard, you reach for the people who make it better.",
+        "Your energy comes from connection. You don't hide when things are hard — you reach for the people who make it better.",
       storyLine: "After a hard week, you recharge with people — being with your people is what makes it lighter.",
     },
   },
@@ -534,7 +534,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 32,
       trait: "Ready to meet",
       knowledge:
-        "Meeting soon is honest — you know a real person in ten minutes of coffee better than in ten days of texting. You don't hide behind messages, and you don't waste anyone's time, including your own. The right person will be relieved: finally, someone who just wants to meet.",
+        "Honest. Ten minutes of coffee tells you more than ten days of texting — and the right person will be relieved.",
       storyLine: "You want to meet in person soon — ten minutes of coffee tells you more than ten days of texting.",
     },
     poleB: {
@@ -545,7 +545,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 68,
       trait: "Slow and sure",
       knowledge:
-        "Taking it slow over messages first is smart — you want to know someone's mind before you give them your afternoon. A few real conversations first means the first meeting already has something behind it. The right person won't rush you; they'll enjoy the build-up.",
+        "Smart. A few real conversations first means the first meeting already has something behind it.",
       storyLine: "You want to take it slow over messages first — a few real conversations before the first meeting.",
     },
   },
@@ -562,7 +562,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 21,
       trait: "Serious intent",
       knowledge:
-        "Settling down isn't settling — it's choosing. You know what you want, and you're not going to pretend otherwise to keep your options open. That clarity is a gift to the person you meet: they never have to wonder what you're doing here. You came to build something, and you said so.",
+        "Settling down isn't settling — it's choosing. They never have to wonder what you're doing here. You said so.",
       storyLine: "You're here to settle down with someone real — you know what you want and you said so.",
     },
     poleB: {
@@ -573,7 +573,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 79,
       trait: "Open-ended",
       knowledge:
-        "Seeing where it goes is honest too — you're open, you're curious, and you don't want to force a label onto something before it's real. The best relationships often start exactly like this: two people, no pressure, and it grows because it's good, not because it was planned.",
+        "Honest too. The best relationships often start with no pressure — it grows because it's good, not because it was planned.",
       storyLine: "You're here to see where things go — open, curious, and not forcing a label before it's real.",
     },
   },
@@ -590,7 +590,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 29,
       trait: "Focused",
       knowledge:
-        "One at a time is how you actually get to know someone. A few introductions at once turns people into options, and options turn into indecision. You'd rather give one person your real attention — and that's exactly how this app is built: a few intros, properly made, not a flood.",
+        "One person, your real attention. That's exactly how this is built — a few intros, properly made, not a flood.",
       storyLine: "You'd rather be introduced to one person at a time — real attention, not a list of options.",
     },
     poleB: {
@@ -601,7 +601,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 71,
       trait: "Options",
       knowledge:
-        "A few to choose from isn't shallow — it's practical. You want to see what's out there and trust yourself to recognise the right one when it shows up. The key is keeping the number small: a few good intros, not a feed. That's the difference between choosing and scrolling.",
+        "Practical, not shallow. Keep the number small: a few good intros, not a feed. Choosing, not scrolling.",
       storyLine: "You'd rather be introduced to a few to choose from — you trust yourself to recognise the right one.",
     },
   },
@@ -618,7 +618,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 33,
       trait: "Clear about attraction",
       knowledge:
-        "Saying what you're attracted to, plainly and in words, is honest — and honesty helps everyone. There's no photo here, so it's never about judging a picture; it's about knowing yourself. Being clear about it now saves everyone the guessing later.",
+        "Saying it plainly, in words, is honest. No photo here — it's about knowing yourself, and it saves everyone the guessing.",
       storyLine: "Physical preferences matter to you, and you're willing to say them plainly, in words.",
     },
     poleB: {
@@ -629,7 +629,7 @@ export const QUESTIONS: StrategicQuestion[] = [
       degree: 67,
       trait: "Person-first",
       knowledge:
-        "Person-first is a real position: who someone is matters more to you than how they look. Attraction grows for you out of knowing someone — their humour, their steadiness, the way they treat people. That's the kind of attraction that doesn't fade, because it's built on something real.",
+        "Attraction grows for you out of knowing someone. That's the kind that doesn't fade, because it's built on something real.",
       storyLine: "Physical preferences don't matter much to you — it's about who they are.",
     },
   },
