@@ -23,9 +23,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   v0
                 </span>
               </a>
-              <a href="/foundations" className="text-xs font-semibold text-ember underline-offset-2 hover:underline">
-                Foundations
-              </a>
+              <span className="flex items-center gap-3">
+                <a href="/my-story" className="text-xs font-semibold text-ember underline-offset-2 hover:underline">
+                  My Story
+                </a>
+                <a href="/circle" className="text-xs font-semibold text-ember underline-offset-2 hover:underline">
+                  Circle
+                </a>
+                <a href="/foundations" className="text-xs font-semibold text-ember underline-offset-2 hover:underline">
+                  Foundations
+                </a>
+              </span>
             </div>
             <p className="mt-0.5 text-xs text-sand">No photos. No swiping. Matched on who you are.</p>
           </header>

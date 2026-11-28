@@ -97,8 +97,6 @@ export const ORBS: OrbDefinition[] = [
   },
 ];
 
-export const GATE_OPEN_INTRO_COUNT = 3;
-
 /** One locked puzzle piece: a strategic question the user answered by tapping a side. */
 export interface ConfirmedPiece {
   questionId: string;
@@ -106,6 +104,11 @@ export interface ConfirmedPiece {
   trait: string;
   storyLine: string;
   knowledge: string;
+  /** Spectrum axis this piece sits on, and where on it (0-100). Mirrors lib/questions.ts. */
+  axis: string;
+  axisLow: string;
+  axisHigh: string;
+  degree: number;
 }
 
 export interface OrbState {

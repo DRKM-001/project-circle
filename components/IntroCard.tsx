@@ -1,18 +1,25 @@
+// Intro card — a person the seer introduced you to.
+// No conversation starter, no accept/pass: those are dating-app habits
+// this app exists to avoid. The person is simply introduced — and if you
+// welcome them, they join your Circle and stay.
 "use client";
 
-import { useState } from "react";
 import BigFiveRings from "./BigFiveRings";
-import type { IntroDecision, SampleIntro } from "@/lib/intros";
+import type { SampleIntro } from "@/lib/intros";
 
 export default function IntroCard({
   intro,
-  mutualOptIn,
+  inCircle = false,
+  showWelcome = true,
+  onWelcome,
 }: {
   intro: SampleIntro;
-  mutualOptIn: boolean;
+  /** True when this person is already in your Circle. */
+  inCircle?: boolean;
+  /** Show the "welcome into your Circle" action (false on the Circle page). */
+  showWelcome?: boolean;
+  onWelcome?: () => void;
 }) {
-  const [decision, setDecision] = useState<IntroDecision>("pending");
-
   return (
     <article className="rounded-2xl border border-line bg-card p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
@@ -40,47 +47,27 @@ export default function IntroCard({
           <h4 className="text-xs font-semibold uppercase tracking-wide text-sand">Shared context</h4>
           <p className="mt-1 text-cream/90">{intro.sharedContext}</p>
         </div>
-        <div className="rounded-xl bg-room p-3 ring-1 ring-line">
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-ember">Conversation starter</h4>
-          <p className="mt-1 text-cream/90">{intro.starter}</p>
-        </div>
         <p className="text-xs text-sand">
           Matched on: {intro.matchedOn.join(" · ")} — core fundamentals only. No income, no wealth, no photos.
         </p>
+        <p className="rounded-xl bg-room px-3 py-2 text-xs leading-relaxed text-cream/85 ring-1 ring-line">
+          Introduced — you&apos;ll meet when the time is right. Introduced
+          isn&apos;t met yet, and nobody here goes away.
+        </p>
       </div>
 
-      {mutualOptIn ? (
-        <div className="mt-4">
-          {decision === "pending" ? (
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                onClick={() => setDecision("accepted")}
-                className="rounded-full bg-ember px-4 py-2.5 text-sm font-semibold text-night hover:bg-emberdeep"
-              >
-                Accept
-              </button>
-              <button
-                onClick={() => setDecision("passed")}
-                className="rounded-full border border-line bg-room px-4 py-2.5 text-sm font-semibold text-cream hover:bg-card"
-              >
-                Pass
-              </button>
-            </div>
-          ) : decision === "accepted" ? (
-            <p className="rounded-full bg-room px-4 py-2.5 text-center text-sm font-semibold text-ember ring-1 ring-line">
-              You accepted — messaging opens only if {intro.firstName} accepts too. Mutual opt-in.
-            </p>
-          ) : (
-            <p className="rounded-full bg-room px-4 py-2.5 text-center text-sm font-semibold text-sand ring-1 ring-line">
-              Passed. No message sent, no hard feelings — the trickle moves on.
-            </p>
-          )}
-        </div>
-      ) : (
-        <p className="mt-4 rounded-full bg-room px-4 py-2.5 text-center text-sm text-sand ring-1 ring-line">
-          Mutual opt-in is off in this prototype view — the Mirror simply introduced you.
+      {inCircle ? (
+        <p className="mt-4 rounded-full bg-room px-4 py-2.5 text-center text-sm font-semibold text-ember ring-1 ring-ember/50">
+          In your Circle — they stay.
         </p>
-      )}
+      ) : showWelcome && onWelcome ? (
+        <button
+          onClick={onWelcome}
+          className="mt-4 w-full rounded-full bg-ember px-4 py-2.5 text-sm font-semibold text-night hover:bg-emberdeep"
+        >
+          Welcome {intro.firstName} into your Circle →
+        </button>
+      ) : null}
     </article>
   );
 }
