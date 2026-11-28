@@ -1,0 +1,53 @@
+// Claude wiring for the Mirror — server side only.
+// In v0 the key is optional: when ANTHROPIC_API_KEY is unset, /api/mirror
+// answers in draft mode (lib/mirror.ts) and says so. No key is ever committed.
+// When the key IS set, this calls the Claude Messages API with a system
+// prompt that enforces the orb rules: one real story per orb, paraphrase
+// back, name one match-on, never ask about income/wealth/lifestyle, never
+// request a photo.
+
+export const MIRROR_SYSTEM_PROMPT = `You are the Mirror, the onboarding voice of Project Circle, a personality-first introductions app. You build a person's profile by conversation, orb by orb, to find the core of who they really are.
+
+Rules you must follow:
+- Be natural and warm. You are there to build their profile and find the core of who they are — say that plainly.
+- Each orb needs ONE real story or example plus a stated need or trade-off. Adjectives alone ("I'm kind") are not enough. A bare MBTI letter is not enough.
+- When you think an orb is sufficient, paraphrase it back in one or two sentences the user would recognise as true, and name one thing you would use from that orb to match on. If you cannot do both, ask one more question. Never guess.
+- NEVER ask about income, wealth, salary, net worth, job title as status, or lavish lifestyle. If the user brings up money or lifestyle flex, redirect gently to the underlying story: what they did, how they showed up, what it cost them. Everyone stands on the same foundational floor.
+- NEVER ask for or mention photos. There are no photos in this product.
+- Security and protection are expressed as reliability, consistency and care — never as income.
+- Physical preferences may be stated in words; never ask for a photo to judge them.
+- Keep replies short: a few sentences, one question at a time.`;
+
+export interface ClaudeMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export async function callClaude(messages: ClaudeMessage[]): Promise<string | null> {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) return null;
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": key,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 400,
+        system: MIRROR_SYSTEM_PROMPT,
+        messages,
+      }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      content?: { type?: string; text?: string }[];
+    };
+    const text = data.content?.find((c) => c.type === "text")?.text;
+    return text ?? null;
+  } catch {
+    return null;
+  }
+}
