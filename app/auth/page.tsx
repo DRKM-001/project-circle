@@ -13,7 +13,7 @@ export default function AuthPage() {
   async function sendCode() {
     setMessage("");
     if (!supabaseConfigured || !supabase) {
-      setMessage("Supabase isn't configured yet — demo mode. The fresh Project Circle project hasn't been created, so sign-in is stubbed in v0. You can still use the Mirror and the sample intros without signing in.");
+      setMessage("Supabase isn't configured in this copy yet — demo mode. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local. You can still use the Mirror and the sample intros without signing in.");
       setSent(true);
       return;
     }
@@ -34,7 +34,7 @@ export default function AuthPage() {
 
   async function verifyCode() {
     if (!supabaseConfigured || !supabase) {
-      setMessage("Demo mode — no live Supabase project yet, so there's nothing to verify against.");
+      setMessage("Demo mode — Supabase isn't configured in this copy, so there's nothing to verify against.");
       return;
     }
     try {
@@ -54,7 +54,7 @@ export default function AuthPage() {
     <div className="space-y-5">
       <section className="space-y-2">
         <h1 className="font-serif text-2xl font-bold leading-tight">Sign in</h1>
-        <p className="text-sm leading-relaxed text-neutral-600">
+        <p className="text-sm leading-relaxed text-sand">
           Passwordless. Phone OTP or an email magic link — no password to
           remember, no social login in v0. Your phone also doubles as the
           ID check. No photo verification, ever.
@@ -62,7 +62,7 @@ export default function AuthPage() {
       </section>
 
       {!supabaseConfigured && (
-        <p className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm leading-relaxed text-amber-800">
+        <p className="rounded-2xl border border-ember/40 bg-room p-3 text-sm leading-relaxed text-ember">
           Supabase isn&apos;t configured yet — set NEXT_PUBLIC_SUPABASE_URL and
           NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local once the fresh project
           exists. Until then this page is a stub.
@@ -72,13 +72,13 @@ export default function AuthPage() {
       <div className="grid grid-cols-2 gap-2">
         <button
           onClick={() => { setMode("phone"); setSent(false); setMessage(""); }}
-          className={`rounded-full px-4 py-2.5 text-sm font-semibold ${mode === "phone" ? "bg-emerald-600 text-white" : "border border-neutral-300 bg-white text-neutral-700"}`}
+          className={`rounded-full px-4 py-2.5 text-sm font-semibold ${mode === "phone" ? "bg-ember text-night" : "border border-line bg-card text-cream"}`}
         >
           Phone OTP
         </button>
         <button
           onClick={() => { setMode("email"); setSent(false); setMessage(""); }}
-          className={`rounded-full px-4 py-2.5 text-sm font-semibold ${mode === "email" ? "bg-emerald-600 text-white" : "border border-neutral-300 bg-white text-neutral-700"}`}
+          className={`rounded-full px-4 py-2.5 text-sm font-semibold ${mode === "email" ? "bg-ember text-night" : "border border-line bg-card text-cream"}`}
         >
           Email link
         </button>
@@ -91,14 +91,14 @@ export default function AuthPage() {
           onChange={(e) => setValue(e.target.value)}
           placeholder={mode === "phone" ? "+1 555 010 1234" : "you@example.com"}
           inputMode={mode === "phone" ? "tel" : "email"}
-          className="mt-1 w-full rounded-xl border border-neutral-300 bg-white p-3 text-sm outline-none focus:border-emerald-600"
+          className="mt-1 w-full rounded-xl border border-line bg-card p-3 text-sm outline-none focus:border-ember"
         />
       </label>
 
       <button
         onClick={sendCode}
         disabled={!value.trim()}
-        className="w-full rounded-full bg-emerald-600 px-5 py-3 text-sm font-semibold text-white disabled:opacity-40 hover:bg-emerald-700"
+        className="w-full rounded-full bg-ember px-5 py-3 text-sm font-semibold text-night disabled:opacity-40 hover:bg-emberdeep"
       >
         Send {mode === "phone" ? "code" : "magic link"}
       </button>
@@ -112,20 +112,20 @@ export default function AuthPage() {
               onChange={(e) => setCode(e.target.value)}
               placeholder="123456"
               inputMode="numeric"
-              className="mt-1 w-full rounded-xl border border-neutral-300 bg-white p-3 text-sm outline-none focus:border-emerald-600"
+              className="mt-1 w-full rounded-xl border border-line bg-card p-3 text-sm outline-none focus:border-ember"
             />
           </label>
           <button
             onClick={verifyCode}
             disabled={code.trim().length < 4}
-            className="w-full rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-neutral-700 disabled:opacity-40 hover:bg-neutral-50"
+            className="w-full rounded-full border border-line bg-card px-5 py-3 text-sm font-semibold text-cream disabled:opacity-40 hover:bg-room"
           >
             Verify and sign in
           </button>
         </div>
       )}
 
-      {message && <p className="rounded-2xl bg-neutral-100 p-3 text-sm leading-relaxed text-neutral-700">{message}</p>}
+      {message && <p className="rounded-2xl bg-card p-3 text-sm leading-relaxed text-cream/90">{message}</p>}
     </div>
   );
 }
